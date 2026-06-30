@@ -3,7 +3,7 @@
 import logging
 from argparse import Namespace
 
-import pkg_resources
+from importlib.metadata import version
 from singer import get_logger, utils
 from singer.catalog import Catalog
 
@@ -11,7 +11,7 @@ from tap_paypal.discover import discover
 from tap_paypal.paypal import PayPal
 from tap_paypal.sync import sync
 
-VERSION: str = pkg_resources.get_distribution('tap-paypal').version
+VERSION: str = version('tap-paypal')
 LOGGER: logging.RootLogger = get_logger()
 REQUIRED_CONFIG_KEYS: tuple = ('start_date', 'client_id', 'secret')
 
